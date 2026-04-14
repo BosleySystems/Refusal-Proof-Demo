@@ -1,0 +1,11 @@
+{
+  "schema_version": "request.v1",
+  "proposal_id": "P-REFUSE-0002",
+  "action": {
+    "type": "transfer_custody",
+    "target": "record:ABC123",
+    "args": { "to": "org:buyer" }
+  },
+  "requested_at": "2026-02-11T19:00:10-08:00",
+  "issuer": { "principal_id": "user:skyler", "role": "operator" }
+}

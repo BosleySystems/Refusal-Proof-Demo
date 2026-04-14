@@ -1,0 +1,6 @@
+{
+  "schema_version": "external_state.v1",
+  "sources": [
+    { "system": "registry", "record": "record:ABC123", "current_state": "DRAFT" }
+  ]
+}

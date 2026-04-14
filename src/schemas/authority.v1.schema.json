@@ -1,0 +1,19 @@
+{
+  "$id": "authority.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "grant_id", "principal_id", "scopes", "valid_from", "valid_to"],
+  "properties": {
+    "schema_version": { "const": "authority.v1" },
+    "grant_id": { "type": "string", "minLength": 1 },
+    "principal_id": { "type": "string", "minLength": 1 },
+    "scopes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "valid_from": { "type": "string", "minLength": 10 },
+    "valid_to": { "type": "string", "minLength": 10 }
+  },
+  "additionalProperties": false
+}

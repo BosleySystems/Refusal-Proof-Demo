@@ -1,0 +1,11 @@
+{
+  "schema_version": "request.v1",
+  "proposal_id": "P-ALLOW-0001",
+  "action": {
+    "type": "publish_registry_record",
+    "target": "record:ABC123",
+    "args": { "state": "FINAL" }
+  },
+  "requested_at": "2026-02-11T19:00:00-08:00",
+  "issuer": { "principal_id": "user:skyler", "role": "operator" }
+}

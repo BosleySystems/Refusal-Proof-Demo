@@ -1,0 +1,23 @@
+{
+  "name": "refusal-proof-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Non-bypassable admissibility + refusal/deferral artifacts + tamper-evident settlement + replay verifier + impossibility artifacts (Patent 6).",
+  "scripts": {
+    "reset": "node bin/reset_demo.mjs",
+    "click1": "node bin/demo_allow.mjs",
+    "click2": "node bin/demo_refuse.mjs",
+    "verify:settlement": "node bin/verify_settlement.mjs",
+    "verify:receipt": "node bin/verify_receipt.mjs",
+    "replay:range": "node bin/replay_range.mjs",
+    "prove:invariant": "node bin/prove_invariant.mjs",
+    "server": "node bin/server.mjs",
+    "click3": "node bin/demo_defer.mjs",
+    "demo:panel": "node bin/demo_panel.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$id": "external_state.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "sources"],
+  "properties": {
+    "schema_version": { "const": "external_state.v1" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["system", "record"],
+        "properties": {
+          "system": { "type": "string", "minLength": 1 },
+          "record": { "type": "string", "minLength": 1 },
+          "current_state": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

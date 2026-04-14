@@ -1,0 +1,16 @@
+Verifier CLI Contract (public)
+
+All commands MUST:
+- print JSON to stdout
+- exit code 0 on ok:true
+- exit code 1 on ok:false
+
+Commands:
+1) node bin/verify_settlement.mjs
+   -> { ok:boolean, entries:number, head:string, tail:string }
+
+2) node bin/verify_receipt.mjs <index>
+   -> { ok:boolean, index:number, proposal_id:string, outcome:"ALLOW"|"REFUSE"|"DEFER", event_hash:string }
+
+3) node bin/replay_range.mjs <start> <end>
+   -> { ok:boolean, range:[number,number], slice:[ { index, proposal_id, outcome, event_hash, prev_hash } ... ] }

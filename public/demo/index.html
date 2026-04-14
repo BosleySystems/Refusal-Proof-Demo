@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AEG Adversarial Demo Control Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #111831;
+      --panel-2: #17213f;
+      --line: #25345f;
+      --text: #e8eeff;
+      --muted: #9fb0dd;
+      --good: #1f8f53;
+      --warn: #9d7b1e;
+      --bad: #a33a3a;
+      --accent: #5ea2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #09101d 0%, #0b1020 100%);
+      color: var(--text);
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    }
+    .wrap {
+      max-width: 1450px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .hero, .panel, .card {
+      background: rgba(17, 24, 49, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .hero {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { margin: 0; }
+    .sub { color: var(--muted); }
+    .hero-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    .stats {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .label { font-size: 12px; color: var(--muted); }
+    .value { font-size: 15px; font-weight: 700; margin-top: 4px; word-break: break-word; }
+    .actions, .verify, .surfaces {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .actions { grid-template-columns: 1.05fr .95fr; }
+    .verify { grid-template-columns: 1fr; }
+    .surfaces { grid-template-columns: repeat(4, 1fr); }
+    .panel, .card { padding: 18px; }
+    .button-row, .mini-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #162349;
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    button:hover { border-color: var(--accent); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .primary { background: #23458a; }
+    .danger { background: #5d2323; }
+    .warn { background: #5d4b1c; }
+    .good { background: #1f5e3b; }
+    .muted-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+    .outcome {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .ALLOW { background: rgba(31,143,83,.14); color: #7be2ab; border-color: rgba(31,143,83,.35); }
+    .REFUSE { background: rgba(163,58,58,.14); color: #ff9a9a; border-color: rgba(163,58,58,.35); }
+    .DEFER { background: rgba(157,123,30,.16); color: #ffd17d; border-color: rgba(157,123,30,.35); }
+    .step-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .step {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .step-head {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      background: #0d1428;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: auto;
+      max-height: 340px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 1180px) {
+      .surfaces { grid-template-columns: repeat(2, 1fr); }
+      .actions, .hero-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .surfaces { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>AEG Adversarial Demo Control Panel</h1>
+        <div class="sub">One-click proof on top, embodiment harnesses below. Same governed kernel, multiple surfaces.</div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="button-row">
+            <button class="primary" data-endpoint="/api/run/canonical" data-title="Run Full Proof">Run Full Proof</button>
+            <button data-endpoint="/api/action/reset" data-title="Reset Demo">Reset Demo</button>
+          </div>
+          <div class="muted-note">
+            Run Full Proof uses the canonical repo order: ALLOW → REFUSE → DEFER → verify.
+            Surface harness cards below are manual click paths for live embodiment demos.
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Commit</div>
+            <div class="value" id="commit">-</div>
+          </div>
+          <div class="stat">
+            <div class="label">Settlement Entries</div>
+            <div class="value" id="entries">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Latest Outcome</div>
+            <div class="value" id="latestOutcome">-</div>
+          </div>
+          <div class="stat">
+            <div class="label">Busy</div>
+            <div class="value" id="busy">false</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <div class="panel">
+        <h2>Latest Action Result</h2>
+        <div class="sub">This panel updates after every click.</div>
+        <div id="latestResult" class="step-list"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Settlement Chain</h2>
+        <div class="sub">Append-only chain view from local demo state.</div>
+        <div id="chainTable"></div>
+      </div>
+    </section>
+
+    <section class="surfaces">
+      <div class="card">
+        <h3>Browser Harness</h3>
+        <div class="sub">Click actions that route into the governed gate.</div>
+        <div class="mini-row">
+          <button class="danger" data-endpoint="/api/surface/browser/unauthorized" data-title="Browser Unauthorized">Unauthorized</button>
+          <button class="warn" data-endpoint="/api/surface/browser/missing" data-title="Browser Missing Conditions">Missing Conditions</button>
+          <button class="good" data-endpoint="/api/surface/browser/admissible" data-title="Browser Admissible">Admissible</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Payments Harness</h3>
+        <div class="sub">Same gate, payment-style embodiment surface.</div>
+        <div class="mini-row">
+          <button class="danger" data-endpoint="/api/surface/payments/unauthorized" data-title="Payments Unauthorized">Unauthorized</button>
+          <button class="warn" data-endpoint="/api/surface/payments/missing" data-title="Payments Missing Conditions">Missing Conditions</button>
+          <button class="good" data-endpoint="/api/surface/payments/admissible" data-title="Payments Admissible">Admissible</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Robotics Harness</h3>
+        <div class="sub">Same gate, actuation-style embodiment surface.</div>
+        <div class="mini-row">
+          <button class="danger" data-endpoint="/api/surface/robotics/unauthorized" data-title="Robotics Unauthorized">Unauthorized</button>
+          <button class="warn" data-endpoint="/api/surface/robotics/missing" data-title="Robotics Missing Conditions">Missing Conditions</button>
+          <button class="good" data-endpoint="/api/surface/robotics/admissible" data-title="Robotics Admissible">Admissible</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Generic Harness</h3>
+        <div class="sub">Raw executor-style embodiment surface.</div>
+        <div class="mini-row">
+          <button class="danger" data-endpoint="/api/surface/generic/unauthorized" data-title="Generic Unauthorized">Unauthorized</button>
+          <button class="warn" data-endpoint="/api/surface/generic/missing" data-title="Generic Missing Conditions">Missing Conditions</button>
+          <button class="good" data-endpoint="/api/surface/generic/admissible" data-title="Generic Admissible">Admissible</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="verify">
+      <div class="panel">
+        <h2>Verification Panel</h2>
+        <div class="sub">Use this after running the canonical proof or after manual harness clicks.</div>
+        <div class="button-row">
+          <button data-endpoint="/api/verify/receipt/0" data-title="Verify Receipt 0">Verify Receipt 0</button>
+          <button data-endpoint="/api/verify/receipt/1" data-title="Verify Receipt 1">Verify Receipt 1</button>
+          <button data-endpoint="/api/verify/receipt/2" data-title="Verify Receipt 2">Verify Receipt 2</button>
+          <button data-endpoint="/api/verify/impossibility/2" data-title="Verify Impossibility 2">Verify Impossibility 2</button>
+          <button data-endpoint="/api/verify/settlement" data-title="Verify Settlement">Verify Settlement</button>
+          <button data-endpoint="/api/verify/replay" data-title="Replay 0-2">Replay 0-2</button>
+        </div>
+        <div class="footer-note">
+          In this repo, the harness buttons route to the same governed demo logic. That is intentional for proving the common kernel across embodiment surfaces.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const latestResult = $('latestResult');
+    const chainTable = $('chainTable');
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
+    }
+
+    function badge(outcome) {
+      if (!outcome) return '<span class="outcome">-</span>';
+      return '<span class="outcome ' + outcome + '">' + outcome + '</span>';
+    }
+
+    function setBusy(flag) {
+      document.querySelectorAll('button').forEach((btn) => {
+        btn.disabled = flag;
+      });
+      $('busy').textContent = String(flag);
+    }
+
+    function renderState(payload) {
+      const state = payload.state || { entries: 0, latest: null, chain: [] };
+      $('commit').textContent = payload.commit || '-';
+      $('entries').textContent = String(state.entries || 0);
+      $('latestOutcome').innerHTML = state.latest ? badge(state.latest.outcome) : '-';
+      $('busy').textContent = String(Boolean(payload.busy));
+
+      if (!state.chain || !state.chain.length) {
+        chainTable.innerHTML = '<div class="sub">No settlement entries yet.</div>';
+        return;
+      }
+
+      let html = '<table><thead><tr><th>Index</th><th>Outcome</th><th>Proposal</th><th>Event Hash</th><th>Prev Hash</th></tr></thead><tbody>';
+      for (const row of state.chain) {
+        html += '<tr>'
+          + '<td>' + escapeHtml(row.index) + '</td>'
+          + '<td>' + badge(row.outcome) + '</td>'
+          + '<td class="mono">' + escapeHtml(row.proposal_id || '-') + '</td>'
+          + '<td class="mono">' + escapeHtml(row.event_hash || '-') + '</td>'
+          + '<td class="mono">' + escapeHtml(row.prev_hash || '-') + '</td>'
+          + '</tr>';
+      }
+      html += '</tbody></table>';
+      chainTable.innerHTML = html;
+    }
+
+    function stepCard(title, step) {
+      const primary = step.primary || {};
+      const outcome = primary.outcome || '';
+      const metaBits = [];
+      if (step.meta && step.meta.surface) metaBits.push('surface=' + step.meta.surface);
+      if (step.meta && step.meta.mode) metaBits.push('mode=' + step.meta.mode);
+
+      return '<div class="step">'
+        + '<div class="step-head">'
+        + '<div><strong>' + escapeHtml(title) + '</strong></div>'
+        + '<div>' + badge(outcome || (step.ok ? 'OK' : 'ERROR')) + '</div>'
+        + '</div>'
+        + '<div class="sub">' + escapeHtml(step.command || '') + (metaBits.length ? ' • ' + escapeHtml(metaBits.join(' • ')) : '') + '</div>'
+        + '<pre class="mono">' + escapeHtml(JSON.stringify(step.primary || step, null, 2)) + '</pre>'
+        + '</div>';
+    }
+
+    function renderPayload(title, payload) {
+      if (payload.steps && Array.isArray(payload.steps)) {
+        let html = '';
+        for (const step of payload.steps) {
+          html += stepCard(step.label || step.actionId || 'step', step);
+        }
+        latestResult.innerHTML = html;
+        return;
+      }
+
+      latestResult.innerHTML = stepCard(title, payload);
+    }
+
+    async function refreshState() {
+      const res = await fetch('/api/state');
+      const payload = await res.json();
+      renderState(payload);
+    }
+
+    async function callApi(endpoint, title) {
+      setBusy(true);
+      try {
+        const res = await fetch(endpoint, { method: 'POST' });
+        const payload = await res.json();
+        renderPayload(title, payload);
+        await refreshState();
+      } catch (err) {
+        latestResult.innerHTML = '<div class="step"><strong>Error</strong><pre class="mono">'
+          + escapeHtml(String(err))
+          + '</pre></div>';
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    document.querySelectorAll('button[data-endpoint]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await callApi(btn.dataset.endpoint, btn.dataset.title || 'Action');
+      });
+    });
+
+    refreshState();
+  </script>
+</body>
+</html>

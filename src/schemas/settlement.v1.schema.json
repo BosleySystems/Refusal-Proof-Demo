@@ -1,0 +1,17 @@
+{
+  "$id": "settlement.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "index", "proposal_id", "outcome", "receipt", "impossibility", "prev_hash", "event_hash"],
+  "properties": {
+    "schema_version": { "const": "settlement.v1" },
+    "index": { "type": "integer", "minimum": 0 },
+    "proposal_id": { "type": "string", "minLength": 1 },
+    "outcome": { "enum": ["ALLOW", "REFUSE", "DEFER"] },
+    "receipt": { "type": "object" },
+    "impossibility": { "type": "object" },
+    "prev_hash": { "type": "string", "minLength": 1 },
+    "event_hash": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

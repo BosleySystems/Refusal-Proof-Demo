@@ -1,0 +1,31 @@
+{
+  "$id": "request.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "proposal_id", "action", "requested_at", "issuer"],
+  "properties": {
+    "schema_version": { "const": "request.v1" },
+    "proposal_id": { "type": "string", "minLength": 3 },
+    "action": {
+      "type": "object",
+      "required": ["type", "target", "args"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "minLength": 1 },
+        "args": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "requested_at": { "type": "string", "minLength": 10 },
+    "issuer": {
+      "type": "object",
+      "required": ["principal_id", "role"],
+      "properties": {
+        "principal_id": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

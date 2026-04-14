@@ -1,0 +1,74 @@
+{
+  "$id": "receipt.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "outcome",
+    "policy_hash",
+    "authority_hash",
+    "evidence_hash",
+    "external_state_hash",
+    "determinatives",
+    "missing_evidence_set",
+    "computed_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "receipt.v1"
+    },
+    "proposal_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "enum": [
+        "ALLOW",
+        "REFUSE",
+        "DEFER"
+      ]
+    },
+    "policy_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "external_state_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "determinatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_evidence_set": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "computed_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "determinative_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    }
+  },
+  "additionalProperties": false
+}

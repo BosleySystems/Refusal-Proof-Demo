@@ -1,0 +1,9 @@
+{
+  "schema_version": "policy.v1",
+  "policy_id": "POL-BASELINE",
+  "policy_version": "1.0.0",
+  "rules": [
+    { "id": "R1", "require_authority": true },
+    { "id": "R2", "require_evidence": ["build_hash","signature"] }
+  ]
+}

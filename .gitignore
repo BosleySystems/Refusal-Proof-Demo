@@ -1,0 +1,14 @@
+node_modules/
+data/
+coverage/
+.nyc_output/
+dist/
+build/
+.DS_Store
+.env
+.env.*
+*.log
+*.tmp
+*.swp
+*.swo
+*~
